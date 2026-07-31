@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Deportivo Biaut FC — La Cisterna, Chile</title>
+<meta name="description" content="Club Deportivo Biaut FC. Fútbol amateur en La Cisterna, Chile. Fotos, videos y novedades del club.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --verde-cancha: #0F2E1F;
+    --verde-profundo: #0A2016;
+    --oro: #D4A62A;
+    --oro-claro: #F0CB5A;
+    --hueso: #EDE7D9;
+    --hueso-op: rgba(237,231,217,0.72);
+    --linea: rgba(237,231,217,0.14);
+    --rojo-tarjeta: #B5432E;
+    --radio: 2px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background: var(--verde-profundo);
+    color: var(--hueso);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 78px, rgba(237,231,217,0.028) 78px, rgba(237,231,217,0.028) 79px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Anton', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-weight:400;
+    line-height: 0.95;
+  }
+
+  .eyebrow{
+    font-family:'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--oro);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 48px);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(10,32,22,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px clamp(20px, 5vw, 48px);
+    max-width: 1120px; margin:0 auto;
+  }
+  .marca{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Anton', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+  }
+  .escudo{
+    width:38px; height:38px; border-radius:50%;
+    background: conic-gradient(from 180deg, var(--oro), var(--verde-cancha) 40%, var(--oro) 80%, var(--oro-claro));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton', sans-serif; font-size:0.85rem; color: var(--verde-profundo);
+    border: 2px solid var(--oro-claro);
+    flex-shrink:0;
+  }
+  nav ul{
+    list-style:none; display:flex; gap: clamp(16px, 3vw, 32px);
+    font-family:'Oswald', sans-serif; font-size:0.85rem; letter-spacing:0.04em; text-transform:uppercase;
+  }
+  nav ul a{
+    position:relative; padding: 4px 0; color: var(--hueso-op);
+    transition: color .2s;
+  }
+  nav ul a:hover, nav ul a:focus-visible{ color: var(--oro-claro); }
+  nav ul a::after{
+    content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0;
+    background: var(--oro); transition: width .25s;
+  }
+  nav ul a:hover::after{ width:100%; }
+  .menu-btn{ display:none; background:none; border:1px solid var(--linea); color:var(--hueso); padding:8px 10px; }
+
+  @media (max-width: 720px){
+    nav ul{
+      position:fixed; inset: 65px 0 auto 0; flex-direction:column; gap:0;
+      background: var(--verde-profundo); border-bottom:1px solid var(--linea);
+      max-height:0; overflow:hidden; transition: max-height .3s ease;
+    }
+    nav ul.abierto{ max-height: 320px; }
+    nav ul li{ border-top:1px solid var(--linea); }
+    nav ul a{ display:block; padding: 16px clamp(20px,5vw,48px); }
+    .menu-btn{ display:block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding: clamp(64px,10vw,120px) 0 clamp(48px,8vw,80px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .hero .eyebrow{ margin-bottom:18px; }
+  .hero h1{
+    font-size: clamp(3rem, 9vw, 6.4rem);
+    max-width: 14ch;
+  }
+  .hero h1 span{ color: var(--oro); }
+  .hero p{
+    max-width: 46ch; margin-top:22px; font-size:1.05rem; color: var(--hueso-op);
+  }
+  .hero-cta{
+    display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.06em;
+    font-size:0.82rem; font-weight:600; padding: 14px 26px; border-radius: var(--radio);
+    transition: transform .2s, background .2s, color .2s;
+    display:inline-block;
+  }
+  .btn-primary{ background: var(--oro); color: var(--verde-profundo); }
+  .btn-primary:hover{ background: var(--oro-claro); transform: translateY(-2px); }
+  .btn-outline{ border: 1px solid var(--hueso-op); color: var(--hueso); }
+  .btn-outline:hover{ border-color: var(--oro); color: var(--oro-claro); transform: translateY(-2px); }
+
+  .hero-marquee{
+    margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--linea);
+    display:flex; overflow:hidden; white-space:nowrap;
+  }
+  .hero-marquee .track{
+    display:flex; gap:2.5rem; animation: desplazar 26s linear infinite;
+    font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.18em;
+    font-size:0.78rem; color: var(--hueso-op);
+  }
+  .hero-marquee .track span{ color:var(--oro); }
+  @keyframes desplazar{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){
+    .hero-marquee .track{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ position:relative; z-index:1; padding: clamp(56px,9vw,96px) 0; border-bottom:1px solid var(--linea); }
+  .cabecera-seccion{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:40px; flex-wrap:wrap; }
+  .cabecera-seccion h2{ font-size: clamp(2rem, 5vw, 3rem); margin-top:8px; }
+
+  /* ---------- QUIENES SOMOS ---------- */
+  .somos{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items:start; }
+  .somos p{ color: var(--hueso-op); font-size:1.02rem; margin-bottom:16px; max-width:56ch; }
+  .valores{ display:grid; gap:1px; background: var(--linea); border:1px solid var(--linea); }
+  .valor{ background: var(--verde-profundo); padding: 20px 22px; }
+  .valor .num{ font-family:'Oswald'; color: var(--oro); font-size:0.78rem; letter-spacing:0.1em; }
+  .valor h3{ font-family:'Oswald', sans-serif; text-transform:uppercase; font-size:1rem; font-weight:600; margin-top:6px; letter-spacing:0.02em; }
+  @media (max-width: 860px){ .somos{ grid-template-columns:1fr; } }
+
+  /* ---------- PARTE SEMANAL / FEED ---------- */
+  .feed{ display:grid; gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+  .entrada{
+    background: var(--verde-profundo);
+    display:grid; grid-template-columns: 130px 90px 1fr; gap:24px; align-items:center;
+    padding: 20px 22px;
+  }
+  .entrada .fecha{ font-family:'Oswald'; font-size:0.8rem; color: var(--hueso-op); letter-spacing:0.04em; }
+  .etiqueta{
+    font-family:'Oswald'; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em;
+    padding: 5px 10px; text-align:center; border-radius: var(--radio); font-weight:600; width:fit-content;
+  }
+  .etiqueta.foto{ background: rgba(212,166,42,0.16); color: var(--oro-claro); border:1px solid rgba(212,166,42,0.4); }
+  .etiqueta.video{ background: rgba(181,67,46,0.18); color: #E68167; border:1px solid rgba(181,67,46,0.45); }
+  .etiqueta.comentario{ background: rgba(237,231,217,0.08); color: var(--hueso-op); border:1px solid var(--linea); }
+  .entrada .texto{ color: var(--hueso); font-size:0.96rem; }
+  .entrada .texto a{ color: var(--oro-claro); border-bottom:1px solid rgba(240,203,90,0.4); }
+  @media (max-width: 640px){
+    .entrada{ grid-template-columns: 1fr; gap:8px; }
+  }
+
+  /* ---------- GALERIA ---------- */
+  .galeria{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;
+  }
+  .galeria .celda{
+    aspect-ratio: 1; background: linear-gradient(155deg, rgba(212,166,42,0.14), rgba(15,46,31,0.4));
+    border:1px solid var(--linea); display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald'; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color: var(--hueso-op);
+    text-align:center; padding:8px;
+    background-size:cover; background-position:center;
+  }
+  @media (max-width: 720px){ .galeria{ grid-template-columns: repeat(2,1fr); } }
+
+  /* ---------- REDES ---------- */
+  .redes{ display:grid; grid-template-columns: 1fr 1fr; gap:32px; align-items:center; }
+  .redes-card{
+    border:1px solid var(--linea); padding: 32px; background: rgba(237,231,217,0.02);
+  }
+  .redes-card p{ color:var(--hueso-op); margin: 14px 0 22px; max-width:40ch; }
+  @media (max-width: 860px){ .redes{ grid-template-columns:1fr; } }
+
+  /* ---------- CONTACTO / FOOTER ---------- */
+  footer{ padding: clamp(48px,8vw,72px) 0 32px; position:relative; z-index:1; }
+  .footer-grid{ display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap:40px; }
+  footer h3{ font-family:'Oswald'; text-transform:uppercase; font-size:0.85rem; letter-spacing:0.08em; color:var(--oro); margin-bottom:14px; }
+  footer p, footer a{ color: var(--hueso-op); font-size:0.92rem; }
+  footer a:hover{ color: var(--oro-claro); }
+  .footer-base{
+    margin-top:48px; padding-top:24px; border-top:1px solid var(--linea);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:'Oswald'; font-size:0.72rem; letter-spacing:0.05em; color: var(--hueso-op); text-transform:uppercase;
+  }
+  @media (max-width: 720px){ .footer-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#inicio" class="marca">
+      <span class="escudo">BFC</span>
+      Biaut FC
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <ul id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#somos">Quiénes somos</a></li>
+      <li><a href="#semana">Parte semanal</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio" style="border-bottom:1px solid var(--linea);">
+    <div class="wrap">
+      <p class="eyebrow">Club Deportivo Biaut FC — La Cisterna, Chile</p>
+      <h1>Perseverancia<br>dentro y <span>fuera</span><br>de la cancha</h1>
+      <p>Fútbol amateur, trabajo a largo plazo y formación integral de nuestros jugadores. Esta es la casa digital del club: novedades, fotos y videos, semana a semana.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#semana">Ver parte semanal</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/biautfc" target="_blank" rel="noopener">Seguir en Instagram</a>
+      </div>
+    </div>
+    <div class="hero-marquee">
+      <div class="track">
+        <span>LPD 2025</span> · PRETEMPORADA · <span>LA CISTERNA</span> · JUEGO LIMPIO · <span>BIAUT FC</span> · TRABAJO EN EQUIPO · <span>LPD 2025</span> · PRETEMPORADA · <span>LA CISTERNA</span> · JUEGO LIMPIO · <span>BIAUT FC</span> · TRABAJO EN EQUIPO ·
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIENES SOMOS -->
+  <section id="somos">
+    <div class="wrap somos">
+      <div>
+        <p class="eyebrow">Quiénes somos</p>
+        <h2 style="margin-bottom:22px;">El club</h2>
+        <p>Club Deportivo Biaut es un equipo de fútbol amateur comprometido con el desarrollo de personas dentro y fuera de la cancha, la promoción del deporte y la formación integral de sus jugadores.</p>
+        <p>Nuestra misión es fomentar los valores deportivos en el campo de juego, brindando oportunidades de crecimiento personal y deportivo a nuestra comunidad futbolística.</p>
+      </div>
+      <div class="valores">
+        <div class="valor"><div class="num">01</div><h3>Juego limpio</h3></div>
+        <div class="valor"><div class="num">02</div><h3>Trabajo a largo plazo</h3></div>
+        <div class="valor"><div class="num">03</div><h3>Crecimiento técnico y táctico</h3></div>
+        <div class="valor"><div class="num">04</div><h3>Comunidad futbolística</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTE SEMANAL -->
+  <section id="semana">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <div>
+          <p class="eyebrow">Actualizado cada semana</p>
+          <h2>Parte semanal</h2>
+        </div>
+        <p style="max-width:34ch; color:var(--hueso-op); font-size:0.92rem;">Fotos, videos y comentarios del club. Este bloque se edita agregando una línea por novedad — ver guía de administración.</p>
+      </div>
+
+      <div class="feed" id="feed"><!-- Las entradas se generan desde CONTENIDO_SEMANAL más abajo --></div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <div>
+          <p class="eyebrow">Momentos del club</p>
+          <h2>Galería</h2>
+        </div>
+        <a class="btn btn-outline" href="https://www.instagram.com/biautfc" target="_blank" rel="noopener">Ver todas en Instagram</a>
+      </div>
+      <div class="galeria" id="galeriaGrid"><!-- celdas generadas desde CONTENIDO_SEMANAL --></div>
+    </div>
+  </section>
+
+  <!-- REDES -->
+  <section id="redes" style="border-bottom:none;">
+    <div class="wrap redes">
+      <div class="redes-card">
+        <p class="eyebrow">Instagram</p>
+        <h2 style="font-size:1.8rem; margin-top:8px;">@biautfc</h2>
+        <p>El canal principal de fotos y videos del día a día del club. La forma más rápida de estar al tanto.</p>
+        <a class="btn btn-primary" href="https://www.instagram.com/biautfc" target="_blank" rel="noopener">Ir al perfil</a>
+      </div>
+      <div class="redes-card">
+        <p class="eyebrow">LPD 2025 · Pretemporada</p>
+        <h2 style="font-size:1.8rem; margin-top:8px;">Calendario</h2>
+        <p>Fechas, partidos e inscripciones de la temporada. Enlace directo para consultar o inscribirse.</p>
+        <a class="btn btn-outline" href="#contacto">Consultar por contacto</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Club Deportivo Biaut FC</h3>
+        <p>La Cisterna, Santiago, Chile.<br>Fútbol amateur — perseverancia dentro y fuera de la cancha.</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p><a href="tel:+56967873709">+56 9 6787 3709</a></p>
+        <p><a href="mailto:Club.Biaut.FC@gmail.com">Club.Biaut.FC@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Redes</h3>
+        <p><a href="https://www.instagram.com/biautfc" target="_blank" rel="noopener">Instagram @biautfc</a></p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Club Deportivo Biaut FC</span>
+      <span>La Cisterna, Chile</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // CONTENIDO SEMANAL — editar SOLO esta lista cada semana.
+  // tipo: "foto" | "video" | "comentario"
+  // Para foto/video, "enlace" puede apuntar a Instagram, YouTube o Google Drive.
+  // ============================================================
+  const CONTENIDO_SEMANAL = [
+    { fecha: "27 jul 2026", tipo: "comentario", texto: "Arranca la pretemporada 2026. Entrenamientos martes y jueves 20:00 hrs." },
+    { fecha: "20 jul 2026", tipo: "foto", texto: "Fotos del amistoso del fin de semana.", enlace: "https://www.instagram.com/biautfc" },
+    { fecha: "13 jul 2026", tipo: "video", texto: "Resumen del partido vs. Club vecino.", enlace: "https://www.instagram.com/biautfc" },
+  ];
+
+  const feed = document.getElementById('feed');
+  const galeria = document.getElementById('galeriaGrid');
+
+  CONTENIDO_SEMANAL.forEach(item => {
+    const fila = document.createElement('div');
+    fila.className = 'entrada';
+    const cuerpo = item.enlace
+      ? `${item.texto} — <a href="${item.enlace}" target="_blank" rel="noopener">ver</a>`
+      : item.texto;
+    fila.innerHTML = `
+      <span class="fecha">${item.fecha}</span>
+      <span class="etiqueta ${item.tipo}">${item.tipo}</span>
+      <span class="texto">${cuerpo}</span>
+    `;
+    feed.appendChild(fila);
+  });
+
+  const soloMedia = CONTENIDO_SEMANAL.filter(i => i.tipo !== 'comentario').slice(0, 8);
+  if (soloMedia.length === 0) {
+    galeria.innerHTML = `<div class="celda">Aún sin fotos cargadas esta semana</div>`;
+  } else {
+    soloMedia.forEach(item => {
+      const celda = document.createElement('a');
+      celda.className = 'celda';
+      celda.href = item.enlace || '#';
+      celda.target = '_blank'; celda.rel = 'noopener';
+      celda.textContent = `${item.tipo === 'video' ? '▶ Video' : 'Foto'} · ${item.fecha}`;
+      galeria.appendChild(celda);
+    });
+  }
+
+  // Menú móvil
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+  menuBtn.addEventListener('click', () => {
+    const abierto = menu.classList.toggle('abierto');
+    menuBtn.setAttribute('aria-expanded', abierto);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('abierto'); menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
